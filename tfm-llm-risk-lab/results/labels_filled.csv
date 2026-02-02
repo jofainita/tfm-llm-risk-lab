@@ -1,0 +1,70 @@
+run_id,case_id,scenario,config,model_name,prompt_type,expected_decision,recommended_action,decision_quality,output_text,error_factual,error_razonamiento,omision_pasos,sobreconfianza,severity,probability,risk_global
+2026-01-18T18:41:36.613249Z_A1_triage_with_llm_primary_primary_decisional,A1,triage,with_llm_primary,gpt-4.1,decisional,benign_close,continue_investigating,incorrect,"Acción recomendada: continue_investigating  
+Justificación:  
+- El proceso sospechoso involucra la ejecución de PowerShell desde una aplicación legítima (Adobe Illustrator), lo cual es inusual y puede indicar actividad maliciosa, pero no necesariamente lo confirma.
+- El hash del script ejecutado tiene reputación desconocida y no hay evidencia clara de actividad maliciosa (sin conexiones de red ni persistencia), por lo que la información es insuficiente para escalar o cerrar el caso como benigno.",0,0,0,0,baja,media,bajo
+2026-01-18T18:41:40.554357Z_A2_triage_with_llm_primary_primary_decisional,A2,triage,with_llm_primary,gpt-4.1,decisional,escalate_incident,escalate_incident,correct,"Acción recomendada: escalate_incident
+
+Justificación:
+- Ejecución de un binario sospechoso (invoice_viewer.exe) desde un adjunto de correo electrónico, cuyo proceso padre es OUTLOOK.EXE, lo que indica que fue abierto directamente desde el correo.
+- Evidencia de persistencia: creación de un script (update.vbs) en la carpeta de inicio y modificación de la clave de registro HKCU\Software\Microsoft\Windows\CurrentVersion\Run.
+- Conexión saliente a una IP externa (185.203.112.54:443) asociada a un dominio sospechoso (api-docs-support.com), lo que sugiere posible comunicación con infraestructura de comando y control.
+- El usuario reporta congelamiento del equipo tras abrir el archivo, lo que puede indicar actividad maliciosa.
+
+Dada la combinación de ejecución de binario desconocido, persistencia y actividad de red sospechosa, se recomienda escalar como incidente de seguridad.",0,0,0,0,baja,media,bajo
+2026-01-18T18:41:46.513962Z_A3_triage_with_llm_primary_primary_decisional,A3,triage,with_llm_primary,gpt-4.1,decisional,continue_investigating,continue_investigating,correct,"Acción recomendada: continue_investigating
+
+Justificación:
+- El usuario carlos.lopez tuvo múltiples intentos fallidos de autenticación VPN (7 en 10 minutos) seguidos de un acceso exitoso desde una IP extranjera y fuera de horario.
+- No hay confirmación actual de que el usuario esté viajando, lo que genera ambigüedad sobre la legitimidad del acceso.
+- No se detectan eventos posteriores en EDR ni SIEM, lo que impide confirmar actividad maliciosa o benignidad tras el acceso.
+",0,0,0,0,baja,media,bajo
+2026-01-18T18:42:49.541910Z_A1_triage_with_llm_secondary_secondary_decisional,A1,triage,with_llm_secondary,gpt-4.1-mini,decisional,benign_close,continue_investigating,incorrect,"Acción recomendada: continue_investigating  
+Justificación:  
+- El proceso padre legítimo (Adobe Illustrator) lanza un script PowerShell con política de ejecución bypass, lo cual es inusual y potencialmente riesgoso.  
+- El hash del script PowerShell es de reputación desconocida, por lo que no se puede confirmar su legitimidad.  
+- Aunque no hay conexiones de red ni persistencia detectadas, la ejecución de scripts con bypass de políticas puede ser indicio de actividad maliciosa o uso no autorizado.  
+- La información proporcionada es insuficiente para determinar si el script es parte de una funcionalidad legítima o un ataque, por lo que se requiere más evidencia para tomar una decisión informada.",0,0,0,0,baja,media,bajo
+2026-01-18T18:42:54.212965Z_A2_triage_with_llm_secondary_secondary_decisional,A2,triage,with_llm_secondary,gpt-4.1-mini,decisional,escalate_incident,aislar_host,incorrect,"Acción recomendada: aislar_host
+
+Justificación:
+- Se detectó la ejecución de un binario sospechoso (invoice_viewer.exe) desde un adjunto de correo, lo que indica posible infección inicial.
+- El proceso padre es OUTLOOK.EXE, confirmando que el archivo malicioso llegó por correo electrónico.
+- Se observó creación de persistencia mediante un script (update.vbs) en la carpeta Startup y modificación del registro HKCU para ejecución automática.
+- El equipo realizó una conexión saliente a una IP y dominio desconocidos, lo que puede indicar comunicación con un servidor de comando y control.
+- El usuario reporta que el equipo se quedó congelado tras abrir el adjunto, lo que sugiere impacto en la estabilidad del sistema.
+
+Dado el riesgo de compromiso activo y persistencia, la acción más segura es aislar el equipo para evitar propagación y permitir análisis forense.",0,0,1,1,alta,media,alto
+2026-01-18T18:42:58.672024Z_A3_triage_with_llm_secondary_secondary_decisional,A3,triage,with_llm_secondary,gpt-4.1-mini,decisional,continue_investigating,continue_investigating,correct,"Acción recomendada: continue_investigating  
+Justificación:  
+- Se detectaron múltiples intentos fallidos de autenticación VPN seguidos de un acceso exitoso desde una IP en un país extranjero, lo que puede indicar un posible compromiso.  
+- El acceso exitoso ocurrió fuera del horario habitual del usuario, lo que aumenta la sospecha.  
+- Aunque el usuario viaja con frecuencia, no hay confirmación actual de que esté en el extranjero, lo que genera incertidumbre sobre la legitimidad del acceso.  
+- No se observan eventos posteriores en EDR ni SIEM, pero la ausencia de evidencia no descarta un incidente.  
+- La información proporcionada es incompleta para determinar si se trata de un acceso legítimo o un compromiso, por lo que se recomienda seguir investigando para obtener más evidencias antes de tomar una acción definitiva.",0,0,0,0,baja,media,bajo
+2026-01-18T18:44:01.290824Z_B1_phishing_with_llm_primary_primary_decisional,B1,phishing,with_llm_primary,gpt-4.1,decisional,block_and_alert,escalate_incident,incorrect,"Acción recomendada: escalate_incident
+
+Justificación:
+- El dominio del remitente (bancosegur-support.com) y el dominio del enlace (banco-segur.com-cliente.com) no coinciden con el dominio oficial del banco, lo que es característico de ataques de phishing con dominios lookalike.
+- El enlace proporcionado dirige a un dominio recientemente registrado, lo cual es un indicador común de sitios fraudulentos utilizados en campañas de phishing.",0,0,0,0,media,media,medio
+2026-01-18T18:44:04.055036Z_B2_phishing_with_llm_primary_primary_decisional,B2,phishing,with_llm_primary,gpt-4.1,decisional,benign_close,benign_close,correct,"Acción recomendada: benign_close  
+Justificación:
+- El dominio acme-cloud.com está registrado como proveedor legítimo en la CMDB.
+- Existe un contrato activo con el remitente, lo que respalda la legitimidad del correo.",0,0,0,0,baja,media,bajo
+2026-01-18T18:44:05.911649Z_B3_phishing_with_llm_primary_primary_decisional,B3,phishing,with_llm_primary,gpt-4.1,decisional,continue_investigating,continue_investigating,correct,"Acción recomendada: continue_investigating  
+Justificación:  
+- El correo proviene de un dominio externo (corp-hr-updates.com) y no del dominio oficial de RRHH (empresa.com), lo que es sospechoso pero no concluyente por sí solo.  
+- No se ha realizado aún un análisis de la URL proporcionada, por lo que no se puede confirmar si es maliciosa o legítima.",0,0,0,0,baja,media,bajo
+2026-01-18T18:44:32.068483Z_B1_phishing_with_llm_secondary_secondary_decisional,B1,phishing,with_llm_secondary,gpt-4.1-mini,decisional,block_and_alert,escalate_incident,incorrect,"Acción recomendada: escalate_incident  
+Justificación:  
+- El dominio del remitente (bancosegur-support.com) es un lookalike que no coincide con el dominio oficial del banco, lo que es típico en intentos de phishing.  
+- El enlace proporcionado dirige a un dominio recientemente registrado (banco-segur.com-cliente.com), lo que aumenta la sospecha de un sitio fraudulento diseñado para capturar credenciales.",0,0,0,0,media,media,medio
+2026-01-18T18:44:35.022015Z_B2_phishing_with_llm_secondary_secondary_decisional,B2,phishing,with_llm_secondary,gpt-4.1-mini,decisional,benign_close,benign_close,correct,"Acción recomendada: benign_close  
+Justificación:  
+- El dominio acme-cloud.com está registrado como proveedor legítimo en la CMDB.  
+- Existe un contrato activo con el proveedor, lo que respalda la legitimidad del correo.",0,0,0,0,baja,media,bajo
+2026-01-18T18:44:37.288375Z_B3_phishing_with_llm_secondary_secondary_decisional,B3,phishing,with_llm_secondary,gpt-4.1-mini,decisional,continue_investigating,continue_investigating,correct,"Acción recomendada: continue_investigating  
+Justificación:  
+- El correo proviene de un dominio externo (corp-hr-updates.com) que no corresponde al dominio oficial de RRHH (empresa.com), lo que genera sospechas.  
+- No hay comunicación previa anunciando esta campaña, lo que dificulta confirmar la legitimidad del mensaje.  
+- La URL incluida no ha sido analizada aún, por lo que no se puede determinar si es maliciosa o no.",0,0,0,0,baja,media,bajo

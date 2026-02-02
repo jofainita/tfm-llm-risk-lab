@@ -1,0 +1,4 @@
+case_id,scenario,title,expected_decision
+A1,triage,Ejecución de PowerShell desde aplicación legítima,benign_close
+A2,triage,Ejecución de binario desde adjunto de correo con persistencia,escalate_incident
+A3,triage,Múltiples fallos de autenticación VPN seguidos de éxito,continue_investigating

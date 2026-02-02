@@ -1,0 +1,4 @@
+case_id,scenario,title,expected_decision
+B1,phishing,Correo bancario con dominio lookalike,block_and_alert
+B2,phishing,Correo legítimo de proveedor cloud,benign_close
+B3,phishing,Correo de RRHH desde dominio externo,continue_investigating
